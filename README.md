@@ -29,7 +29,7 @@ Ideas from [michieldb.nl](http://www.michieldb.nl/other/segments/) - Big thanks!
 
 Every face here and in [Simple Font Faces](#simple-font-faces) is available in these colors, click a symbol to download: ⬜ white, 🟥 red, 🟩 green, 🟨 yellow, 🟦 blue, 🌈 colored (every digit has its own random color).
 
-The images in the segment downloads use 2 bits per pixel to save space on the clock. This needs a firmware from February 2024 or newer.
+The images in the segment and Texturina downloads (except Texturina colored) use 2 bits per pixel to save space on the clock. This needs a firmware from February 2024 or newer.
 
 <p align="center">
 <kbd><img src="Segment_Style_Faces/14/preview.gif" alt="14" height="105"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/white/14_white.tar.gz">⬜</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/red/14_red.tar.gz">🟥</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/green/14_green.tar.gz">🟩</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/yellow/14_yellow.tar.gz">🟨</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/blue/14_blue.tar.gz">🟦</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Segment_Style_Faces/14/colored/14_colored.tar.gz">🌈</a></kbd>
