@@ -9,35 +9,53 @@ All Fonts are from https://fonts.google.com/
 ## Better Defaults
 Improved versions of the default watch faces which are supplied with the judge2005 firmware. In most cases am/pm/colon/space images have been added and the watch face has been cleaned up. The clock faces have also been added to the firmware and will be included as default in the next release. Currently, these still have to be replaced manually.
 
-dots_yellow | flip_clock [(Bebas Neue)](https://fonts.google.com/specimen/Bebas+Neue) | lego | original
--------- | -------- | -------- | --------
-![dots_yellow](Better_Defaults/dots_yellow/crop/8.bmp) | ![flip_clock](Better_Defaults/flip_clock/8.bmp) | ![lego](Better_Defaults/lego/8.bmp) | ![original](Better_Defaults/original/8.bmp) |
-ribbon_blue | rounded_pink | seven_segment_red |
-![ribbon_blue](Better_Defaults/ribbon_blue/8.bmp) | ![rounded_pink](Better_Defaults/rounded_pink/crop/8.bmp) | ![Captive Portal](Better_Defaults/seven_segment_red/crop/8.bmp) |
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/dots_yellow/crop/8.bmp" alt="dots_yellow" height="120"><br><sub>dots_yellow</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/flip_clock/8.bmp" alt="flip_clock" height="120"><br><sub>flip_clock<br>(<a href="https://fonts.google.com/specimen/Bebas+Neue">Bebas Neue</a>)</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/lego/8.bmp" alt="lego" height="120"><br><sub>lego</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/original/8.bmp" alt="original" height="120"><br><sub>original</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/ribbon_blue/8.bmp" alt="ribbon_blue" height="120"><br><sub>ribbon_blue</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/rounded_pink/crop/8.bmp" alt="rounded_pink" height="120"><br><sub>rounded_pink</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Better_Defaults/seven_segment_red/crop/8.bmp" alt="seven_segment_red" height="120"><br><sub>seven_<br>segment_red</sub></td></tr></table>
+
+<br clear="all">
 
 ## Segmented Style Faces
 Ideas from [michieldb.nl](http://www.michieldb.nl/other/segments/) - Big thanks!
 
 Some watch faces are also available in other colors.
 
-14 | 3x5_Matrix_1 | 3x5_Matrix_2 | 9 | Classic
--------- | -------- | -------- | -------- | --------
-![14](Segment_Style_Faces/14/white/8.bmp) | ![3x5_Matrix_1](Segment_Style_Faces/3x5_Matrix_1/white/8.bmp) | ![3x5_Matrix_2](Segment_Style_Faces/3x5_Matrix_2/white/8.bmp) | ![9](Segment_Style_Faces/9/white/8.bmp) | ![classic](Segment_Style_Faces/Classic/white/8.bmp) 
-Double_Bubble | Half_Bubble_17 | No_Compromise | Seamless_Regular | Seamless_Round
-![Double_Bubble](Segment_Style_Faces/Double_Bubble/white/8.bmp) | ![Half_Bubble_17](Segment_Style_Faces/Half_Bubble_17/white/8.bmp) | ![No_Compromise](Segment_Style_Faces/No_Compromise/white/8.bmp) | ![Seamless_Regular](Segment_Style_Faces/Seamless_Regular/white/8.bmp) | ![Seamless_Round](Segment_Style_Faces/Seamless_Round/white/8.bmp) 
-Seamless_Tangram | Solid_11 | Sports | Sports_9 | Ugly
-![Seamless_Tangram](Segment_Style_Faces/Seamless_Tangram/white/8.bmp) | ![Solid_11](Segment_Style_Faces/Solid_11/white/8.bmp) | ![Sports](Segment_Style_Faces/Sports/white/8.bmp) | ![Sports_9](Segment_Style_Faces/Sports_9/white/8.bmp) | ![Ugly](Segment_Style_Faces/Ugly/white/8.bmp) 
-Verticals_Priority_Asym | Verticals_Priority_Sym | X_13 | X_Light_15
-![Verticals_Priority_Asym](Segment_Style_Faces/Verticals_Priority_Asym/white/8.bmp) | ![Verticals_Priority_Sym](Segment_Style_Faces/Verticals_Priority_Sym/white/8.bmp) | ![X_13](Segment_Style_Faces/X_13/white/8.bmp) | ![X_Light_15](Segment_Style_Faces/X_Light_15/white/8.bmp) | 
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/14/white/8.bmp" alt="14" height="120"><br><sub>14</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/3x5_Matrix_1/white/8.bmp" alt="3x5_Matrix_1" height="120"><br><sub>3x5_Matrix_1</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/3x5_Matrix_2/white/8.bmp" alt="3x5_Matrix_2" height="120"><br><sub>3x5_Matrix_2</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/9/white/8.bmp" alt="9" height="120"><br><sub>9</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Classic/white/8.bmp" alt="classic" height="120"><br><sub>Classic</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Double_Bubble/white/8.bmp" alt="Double_Bubble" height="120"><br><sub>Double_<br>Bubble</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Half_Bubble_17/white/8.bmp" alt="Half_Bubble_17" height="120"><br><sub>Half_<br>Bubble_17</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/No_Compromise/white/8.bmp" alt="No_Compromise" height="120"><br><sub>No_<br>Compromise</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Seamless_Regular/white/8.bmp" alt="Seamless_Regular" height="120"><br><sub>Seamless_<br>Regular</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Seamless_Round/white/8.bmp" alt="Seamless_Round" height="120"><br><sub>Seamless_<br>Round</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Seamless_Tangram/white/8.bmp" alt="Seamless_Tangram" height="120"><br><sub>Seamless_<br>Tangram</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Solid_11/white/8.bmp" alt="Solid_11" height="120"><br><sub>Solid_11</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Sports/white/8.bmp" alt="Sports" height="120"><br><sub>Sports</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Sports_9/white/8.bmp" alt="Sports_9" height="120"><br><sub>Sports_9</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Ugly/white/8.bmp" alt="Ugly" height="120"><br><sub>Ugly</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Verticals_Priority_Asym/white/8.bmp" alt="Verticals_Priority_Asym" height="120"><br><sub>Verticals_<br>Priority_Asym</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/Verticals_Priority_Sym/white/8.bmp" alt="Verticals_Priority_Sym" height="120"><br><sub>Verticals_<br>Priority_Sym</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/X_13/white/8.bmp" alt="X_13" height="120"><br><sub>X_13</sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Segment_Style_Faces/X_Light_15/white/8.bmp" alt="X_Light_15" height="120"><br><sub>X_Light_15</sub></td></tr></table>
+
+<br clear="all">
 
 
 ## Selfmade Faces
 
-Ice [(Code Mono)](https://fonts.google.com/specimen/Kode+Mono) |
--------- |
-![Ice](Selfmade_Faces/Ice/8.bmp) |
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Selfmade_Faces/Ice/8.bmp" alt="Ice" height="120"><br><sub>Ice<br>(<a href="https://fonts.google.com/specimen/Kode+Mono">Code Mono</a>)</sub></td></tr></table>
+
+<br clear="all">
 
 ## Simple Font Faces
-[Quantico](https://fonts.google.com/specimen/Quantico) | [Texturina](https://fonts.google.com/specimen/Texturina) | [Warnes](https://fonts.google.com/specimen/Warnes)
--------- | -------- | --------
-![Quantico](Simple_Font_Faces/Quantico/Quantico_white/crop/8.bmp) | ![Texturina](Simple_Font_Faces/Texturina/Texturina_white/crop/8.bmp) | ![Warnes](Simple_Font_Faces/Warnes/Warnes_white/crop/8.bmp)
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Simple_Font_Faces/Quantico/Quantico_white/crop/8.bmp" alt="Quantico" height="120"><br><sub><a href="https://fonts.google.com/specimen/Quantico">Quantico</a></sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Simple_Font_Faces/Texturina/Texturina_white/crop/8.bmp" alt="Texturina" height="120"><br><sub><a href="https://fonts.google.com/specimen/Texturina">Texturina</a></sub></td></tr></table>
+<table align="left"><tr><td align="center" valign="top" width="84" height="176"><img src="Simple_Font_Faces/Warnes/Warnes_white/crop/8.bmp" alt="Warnes" height="120"><br><sub><a href="https://fonts.google.com/specimen/Warnes">Warnes</a></sub></td></tr></table>
+
+<br clear="all">
