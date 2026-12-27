@@ -67,6 +67,15 @@ The images in the segment and Texturina downloads (except Texturina colored) use
 <kbd><img src="Simple_Font_Faces/Warnes/preview.gif" alt="Warnes" height="105"><br>&nbsp;&nbsp;&nbsp;<a href="https://fonts.google.com/specimen/Warnes">Warnes</a>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/white/Warnes_white.tar.gz">⬜</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/red/Warnes_red.tar.gz">🟥</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/green/Warnes_green.tar.gz">🟩</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/yellow/Warnes_yellow.tar.gz">🟨</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/blue/Warnes_blue.tar.gz">🟦</a><a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Simple_Font_Faces/Warnes/colored/Warnes_colored.tar.gz">🌈</a></kbd>
 </p>
 
+## Weather Icons
+Icons for the weather forecast of the clock. Upload the *.tar.gz as weather icons, not as a clock face.
+
+`Pixel_Weather` is made from the [Weather Icons Pack](https://bobkingg.itch.io/weather-icons-pack) by [bobkingg](https://bobkingg.itch.io/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) - Big thanks! The sun, the moon and the icons for broken clouds, cloudy nights and unknown weather are not from the original pack, they have been added in the same style. The background is transparent, so the empty tube of your clock face stays visible behind them.
+
+<p align="center">
+<kbd><img src="Weather_Faces/Pixel_Weather/preview.gif" alt="Pixel Weather" height="105"><br>&nbsp;Pixel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;Weather&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Weather_Faces/Pixel_Weather/Pixel_Weather.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
+</p>
+
 ## Folder structure
 Every face has its own folder with the images and the `*.tar.gz`. Faces with several colors have one subfolder per color, such as `white` or `colored`. Templates and uncropped originals are in the `source` folder of a face.
 
