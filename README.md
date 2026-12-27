@@ -2,6 +2,8 @@
 
 Files "ready to use" for the firmware of judge2005 can be downloaded with the links below each face. Simply upload the *.tar.gz in the web interface of the clock. The faces are made for and tested with a NovelLife watch.
 
+Want your own? Our small program [Tubesmith](#tubesmith-make-your-own-face) for Windows and Linux turns images or a font into a face.
+
 Firmware: https://github.com/judge2005/EleksTubeIPS
 
 All Fonts are from https://fonts.google.com/
@@ -79,17 +81,66 @@ Icons for the weather forecast of the clock. Upload the *.tar.gz as weather icon
 ## Folder structure
 Every face has its own folder with the images and the `*.tar.gz`. Faces with several colors have one subfolder per color, such as `white` or `colored`. Templates and uncropped originals are in the `source` folder of a face.
 
-## Make your own face
-[make_face.py](https://github.com/Spider19996/Tube-Clock-Faces/raw/main/make_face.py) turns your own images into a small `*.tar.gz` for the clock. It scales them to the 135x240 display, cuts off black borders and reduces the colors. It works on Linux and Windows and needs [Python](https://www.python.org/) 3.8 or newer with [Pillow](https://pypi.org/project/pillow/) (`python3 -m pip install pillow`, on Windows `py -m pip install pillow`).
+## Tubesmith: make your own face
+<p align="center">
+<img src="docs/tubesmith.gif" alt="The window of Tubesmith with a white, red and colored face, a face made from a font and weather icons" width="700">
+</p>
 
-Name your images `0` to `9` and optionally `am`, `pm`, `colon` and `space` (png, bmp, jpg, gif, webp or tif). Then do one of these:
-- Put `make_face.py` into the folder with the images and start it. A window opens, or it asks its questions in the terminal.
-- Windows: drag the images or the folder onto `make_face.py`.
-- Terminal: `python3 make_face.py path/to/images`, add `--gui` for the window or `--help` for all options.
+<p align="center">
+<b>Tubesmith</b> turns your images, or just a font, into a face for your clock.<br><br>
+<a href="https://github.com/Spider19996/Tube-Clock-Faces/releases/latest/download/Tubesmith-Windows.exe"><b>⬇ Download for Windows</b></a>
+&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="https://github.com/Spider19996/Tube-Clock-Faces/releases/latest/download/Tubesmith-Linux"><b>⬇ Download for Linux</b></a>
+</p>
 
-Your images are not changed. If [7-Zip](https://www.7-zip.org/) is installed, the files get a little smaller.
+| | |
+| --- | --- |
+| 🕒 **Live preview** | See your face on six tubes with the current time, exactly as the clock will show it. |
+| 🔤 **Any font** | Pick a font of your computer and get a complete face with AM, PM and colon. |
+| 🎨 **Any color** | ⬜ 🟥 🟩 🟨 🟦 🌈 or your own color. All six at once with one click. |
+| ⛅ **Weather icons** | Build your own icon pack, with transparent background and night icons. |
+| 📦 **Open and change** | Open a finished `*.tar.gz`, change it and save it under a new name. |
+| 🪶 **Small files** | Scales, crops and reduces the colors, so more faces fit on your clock. You see the size before you save. |
+
+### Start
+Nothing to install, just download and start it.
+
+- **Windows:** double-click `Tubesmith-Windows.exe`, or drag your images or a folder onto it. Windows may warn about an unknown publisher, because the program is not signed. Choose *More info* and *Run anyway* to start it.
+- **Linux:** make the file executable (`chmod +x Tubesmith-Linux`) and start it.
+
+If you put the program into the folder with your images, it opens them right away.
+
+### Names of the images
+Name your images like this (png, bmp, jpg, gif, webp or tif), or pick them one by one in the window:
+
+| | Needed | Optional |
+| --- | --- | --- |
+| **Clock face** | `0` to `9` | `am`, `pm`, `colon`, `space` |
+| **Weather icons** | `01d` `02d` `03d` `04d` `09d` `10d` `11d` `13d` `50d` | the same with `n` for the night, `unknown` |
+
+The names of the weather icons are the [icon names of OpenWeatherMap](https://openweathermap.org/weather-conditions).
+
+<details>
+<summary><b>Terminal and Python</b></summary>
+
+[tubesmith.py](tubesmith.py) is the whole program in one file. It needs [Python](https://www.python.org/) 3.8 or newer with [Pillow](https://pypi.org/project/pillow/): `python3 -m pip install pillow`, on Windows `py -m pip install pillow`. The options also work with the downloaded program, on Windows only together with `--yes`.
+
+| Command | Result |
+| --- | --- |
+| `python3 tubesmith.py --gui` | Opens the window |
+| `python3 tubesmith.py path/to/images` | Asks for everything it needs, add `--yes` to skip the questions |
+| `python3 tubesmith.py --font "Quantico"` | A face from an installed font, a font file works too |
+| `python3 tubesmith.py path/to/images --tint red` | The face in red |
+| `python3 tubesmith.py path/to/images --tint all` | One file for each of the six colors |
+| `python3 tubesmith.py path/to/images --tint "#ff8800"` | The face in your own color |
+| `python3 tubesmith.py face.tar.gz --colors 16` | A finished face with fewer colors |
+| `python3 tubesmith.py --help` | All options |
+
+</details>
+
+Your images are not changed. Changing the color works best with plain digits. If [7-Zip](https://www.7-zip.org/) is installed, the files get a little smaller. Please check the license of a font before you share a face made with it.
 
 ## Licenses
-The license is always in the folder, as `LICENSE.md`. Where there is none, such as in [Better Defaults](Better_Defaults/README.md), the license is not known. [LICENSE.md](LICENSE.md) has an overview. Please note that the [Segmented Style Faces](#segmented-style-faces) are only free for **non-commercial** use.
+The license is always in the folder, as `LICENSE.md`. Where there is none, such as in [Better Defaults](Better_Defaults/README.md), the license is not known. [LICENSE.md](LICENSE.md) has an overview. [Tubesmith](tubesmith.py) is free software under the [GPL-3.0](LICENSES/GPL-3.0.txt), what you make with it is yours. Please note that the [Segmented Style Faces](#segmented-style-faces) are only free for **non-commercial** use.
 
 Is something here yours and you want to be credited, or want it removed? Please open an [issue](https://github.com/Spider19996/Tube-Clock-Faces/issues).
