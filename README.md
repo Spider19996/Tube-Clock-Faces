@@ -7,17 +7,17 @@ Firmware: https://github.com/judge2005/EleksTubeIPS
 All Fonts are from https://fonts.google.com/
 
 ## Better Defaults
-Improved versions of default watch faces, most of them supplied with the judge2005 firmware. In most cases am/pm/colon/space images have been added and the watch face has been cleaned up. Except for `h401`, these versions are now part of the judge2005 firmware (checked with 2.2.2): `flip_clock`, `original` and `ribbon_blue` are installed by default, the others can be found in its [more_faces](https://github.com/judge2005/EleksTubeIPS/tree/main/more_faces) folder.
+Improved versions of default watch faces, most of them supplied with the judge2005 firmware. In most cases am/pm/colon/space images have been added and the watch face has been cleaned up. Except for `h401`, these versions are now part of the judge2005 firmware (checked with 2.2.2): `flip_clock`, `original` and `ribbon_blue` are installed by default, the others can be found in its [more_faces](https://github.com/judge2005/EleksTubeIPS/tree/main/more_faces) folder (`building_bricks` has a different name there).
 
 The downloads here show exactly the same images, but the files are smaller and leave more space on the clock.
 
 `h401` is not from the judge2005 firmware. It is the default face of the IPSTube H401, thanks to [impeeza](https://github.com/impeeza) for [sharing it](https://github.com/Spider19996/Tube-Clock-Faces/issues/1). AM, PM, the colon and the empty tube did not match, so they have been rebuilt from its digits.
 
 <p align="center">
+<kbd><img src="Better_Defaults/building_bricks/preview.gif" alt="building_bricks" height="105"><br>&nbsp;building_&nbsp;&nbsp;&nbsp;<br>&nbsp;bricks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/building_bricks/building_bricks.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/dots_yellow/preview.gif" alt="dots_yellow" height="105"><br>&nbsp;dots_yellow&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/dots_yellow/dots_yellow.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/flip_clock/preview.gif" alt="flip_clock" height="105"><br>&nbsp;flip_clock&nbsp;&nbsp;<br>(<a href="https://fonts.google.com/specimen/Bebas+Neue">Bebas Neue</a>)&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/flip_clock/flip_clock.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/h401/preview.gif" alt="h401" height="105"><br>&nbsp;&nbsp;&nbsp;&nbsp;h401&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/h401/h401.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
-<kbd><img src="Better_Defaults/lego/preview.gif" alt="lego" height="105"><br>&nbsp;&nbsp;&nbsp;&nbsp;lego&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/lego/lego.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/original/preview.gif" alt="original" height="105"><br>&nbsp;&nbsp;original&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/original/original.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/ribbon_blue/preview.gif" alt="ribbon_blue" height="105"><br>&nbsp;ribbon_blue&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/ribbon_blue/ribbon_blue.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
 <kbd><img src="Better_Defaults/rounded_pink/preview.gif" alt="rounded_pink" height="105"><br>rounded_pink&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;<a href="https://github.com/Spider19996/Tube-Clock-Faces/raw/main/Better_Defaults/rounded_pink/rounded_pink.tar.gz">Download</a>&nbsp;&nbsp;&nbsp;</kbd>
@@ -88,3 +88,8 @@ Name your images `0` to `9` and optionally `am`, `pm`, `colon` and `space` (png,
 - Terminal: `python3 make_face.py path/to/images`, add `--gui` for the window or `--help` for all options.
 
 Your images are not changed. If [7-Zip](https://www.7-zip.org/) is installed, the files get a little smaller.
+
+## Licenses
+The license is always in the folder, as `LICENSE.md`. Where there is none, such as in [Better Defaults](Better_Defaults/README.md), the license is not known. [LICENSE.md](LICENSE.md) has an overview. Please note that the [Segmented Style Faces](#segmented-style-faces) are only free for **non-commercial** use.
+
+Is something here yours and you want to be credited, or want it removed? Please open an [issue](https://github.com/Spider19996/Tube-Clock-Faces/issues).
