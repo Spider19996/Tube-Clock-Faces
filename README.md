@@ -15,10 +15,10 @@ dots_yellow | flip_clock [(Bebas Neue)](https://fonts.google.com/specimen/Bebas+
 ribbon_blue | rounded_pink | seven_segment_red |
 ![ribbon_blue](Better_Defaults/ribbon_blue/8.bmp) | ![rounded_pink](Better_Defaults/rounded_pink/crop/8.bmp) | ![Captive Portal](Better_Defaults/seven_segment_red/crop/8.bmp) |
 
-## Segmented Style Faces (WIP)
+## Segmented Style Faces
 Ideas from [michieldb.nl](http://www.michieldb.nl/other/segments/) - Big thanks!
 
-Some watch faces are also available in other colors. Where no images are displayed are not yet finished.
+Some watch faces are also available in other colors.
 
 14 | 3x5_Matrix_1 | 3x5_Matrix_2 | 9 | Classic
 -------- | -------- | -------- | -------- | --------
