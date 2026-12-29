@@ -32,23 +32,33 @@ jobs:
       - name: Install the tools
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update && sudo apt-get install -y tk xvfb xdotool; fi
-          python -m pip install "pyinstaller==6.*" pillow
+          python -m pip install "pyinstaller==6.*" pillow tkinterdnd2
       - name: Check that the tag fits the version in tubesmith.py
         if: startsWith(github.ref, 'refs/tags/')
         run: test "$(python tubesmith.py --version)" = "Tubesmith ${GITHUB_REF_NAME#v}"
+      - name: Check the languages
+        run: python languages/check.py
       - name: Build
         run: |
           pyinstaller --onefile --windowed --name "${FILE%.exe}" --icon docs/tubesmith.ico \
-            --hidden-import tkinter.filedialog --hidden-import tkinter.colorchooser tubesmith.py
+            --hidden-import tkinter.filedialog --hidden-import tkinter.colorchooser \
+            --add-data "languages/*.json:languages" --add-data "docs/tubesmith.png:docs" tubesmith.py
+      - name: Check that drag and drop, the languages and the logo are included
+        run: |
+          pyi-archive_viewer -l "dist/$FILE" > content.txt
+          grep -i "tkdnd.*tcl" content.txt
+          test "$(grep -c "languages.*json" content.txt)" = "$(ls languages/*.json | wc -l)"
+          grep "docs.*tubesmith.png" content.txt
       - name: Test without a window
         run: |
           mkdir test
           cp Segment_Style_Faces/Sports/white/Sports_white.tar.gz Weather_Faces/Pixel_Weather/Pixel_Weather.tar.gz test/
           "dist/$FILE" --yes --tint red test/Sports_white.tar.gz
-          "dist/$FILE" --yes test/Pixel_Weather.tar.gz
+          "dist/$FILE" --yes --effect outline,shadow test/Pixel_Weather.tar.gz
           ls -l test
           test "$(tar -tzf test/Sports_new_red.tar.gz | wc -l)" -ge 14
           test "$(tar -tzf test/Pixel_Weather_new.tar.gz | wc -l)" -ge 19
+          "dist/$FILE" --check test/Sports_new_red.tar.gz test/Pixel_Weather_new.tar.gz
       - name: Test the window on Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -87,7 +97,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<'END'
-          Tubesmith turns your images, or just a font, into clock faces and weather icons for IPS tube clocks. No installation needed.
+          Tubesmith turns your images, or just a font, into clock faces and weather icons for IPS tube clocks. Drag your images into the window, cut them out, place them and add effects, done. No installation needed.
 
           - **Windows:** download `Tubesmith-Windows.exe` and double-click it. Windows may warn about an unknown publisher, because the program is not signed. Choose *More info* and *Run anyway* to start it.
           - **Linux:** download `Tubesmith-Linux`, make it executable (`chmod +x Tubesmith-Linux`) and start it.
