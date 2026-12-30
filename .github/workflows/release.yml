@@ -104,7 +104,7 @@ jobs:
 
           Tubesmith is free software under the GPL-3.0. The source code of this version is attached below.
 
-          The clock faces themselves are in the [README](https://github.com/Spider19996/Tube-Clock-Faces#readme).
+          The clock faces themselves are in the [README](https://github.com/Spider19996/Tubesmith-Clock-Faces#readme).
           END
           gh release create "$GITHUB_REF_NAME" files/* LICENSES/GPL-3.0.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Tubesmith ${GITHUB_REF_NAME#v}" --notes-file notes.md
