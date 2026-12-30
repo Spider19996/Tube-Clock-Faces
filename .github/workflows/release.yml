@@ -35,7 +35,9 @@ jobs:
           python -m pip install "pyinstaller==6.*" pillow tkinterdnd2
       - name: Check that the tag fits the version in tubesmith.py
         if: startsWith(github.ref, 'refs/tags/')
-        run: test "$(python tubesmith.py --version)" = "Tubesmith ${GITHUB_REF_NAME#v}"
+        run: |
+          test "$(python tubesmith.py --version)" = "Tubesmith ${GITHUB_REF_NAME#v}"
+          grep -qxF "## ${GITHUB_REF_NAME#v}" CHANGELOG.md || { echo "CHANGELOG.md has no section for this version"; exit 1; }
       - name: Check the languages
         run: python languages/check.py
       - name: Build
@@ -96,8 +98,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat > notes.md <<'END'
+          { cat <<'END'
           Tubesmith turns your images, or just a font, into clock faces and weather icons for IPS tube clocks. Drag your images into the window, cut them out, place them and add effects, done. No installation needed.
+
+          ## What's new
+
+          END
+          # The section of this version in CHANGELOG.md, without the empty lines around it
+          awk -v head="## ${GITHUB_REF_NAME#v}" '$0 == head { on = 1; next } /^## / { on = 0 } on && NF' CHANGELOG.md
+          cat <<'END'
+
+          ## Download
 
           - **Windows:** download `Tubesmith-Windows.exe` and double-click it. Windows may warn about an unknown publisher, because the program is not signed. Choose *More info* and *Run anyway* to start it.
           - **Linux:** download `Tubesmith-Linux`, make it executable (`chmod +x Tubesmith-Linux`) and start it.
@@ -106,5 +117,6 @@ jobs:
 
           The clock faces themselves are on the [faces page](https://github.com/Spider19996/Tubesmith-Clock-Faces/blob/main/FACES.md).
           END
+          } > notes.md
           gh release create "$GITHUB_REF_NAME" files/* LICENSES/GPL-3.0.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Tubesmith ${GITHUB_REF_NAME#v}" --notes-file notes.md

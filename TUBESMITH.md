@@ -22,7 +22,8 @@ Free for Windows and Linux, nothing to install.
 
 <p align="center">
 <a href="#features">Features</a> •
-<a href="#getting-started">Getting started</a>
+<a href="#getting-started">Getting started</a> •
+<a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
