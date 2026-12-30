@@ -4,7 +4,7 @@
 
 <table align="center">
 <tr>
-<td align="center" width="50%">
+<td align="center" valign="top" width="50%">
 <br>
 <a href="FACES.md">
 <img src="docs/faces.gif" alt="Digits from several ready-made faces" height="150">
@@ -12,12 +12,13 @@
 <h2>🕒 I want a face</h2>
 <p>Pick a finished face, download it<br>and upload it to your clock.</p>
 <h3><a href="FACES.md">Ready-made faces&nbsp;→</a></h3>
+<p><a href="LICENSE.md">Licenses of the faces</a></p>
 </td>
-<td align="center" width="50%">
+<td align="center" valign="top" width="50%">
 <br>
 <a href="TUBESMITH.md"><img src="docs/tubesmith.png" alt="The Tubesmith logo: three tubes with the digits 1, 2 and 3" height="150"></a>
 <h2>🛠️ I want my own</h2>
-<p>Make one from your images or a font,<br>in your browser or with the program.</p>
+<p>Make one from images or a font,<br>in the browser or as a program.</p>
 <h3><a href="https://spider19996.github.io/Tubesmith-Clock-Faces/web/">🌐 Open the web app&nbsp;→</a></h3>
 <p><a href="TUBESMITH.md">Guide and download</a></p>
 </td>

@@ -18,7 +18,7 @@ import webbrowser
 import tubesmith as ts
 from tubesmith import say
 
-from . import Studio
+from . import Studio, x11icon
 
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png"}
 MAX_REQUEST = 1 << 29
@@ -148,7 +148,7 @@ def own_window(studio, address):
     studio.close_window = close
     window.events.closing += closing
     try:
-        webview.start()
+        webview.start(**({"icon": ts.LOGO} if sys.platform.startswith("linux") else {}))
     except Exception as error:      # no toolkit for the window, the errors of pywebview have no common type
         print(f"No own window possible ({error}), using a browser.")
         return False
@@ -169,9 +169,18 @@ def browser_window(studio, address):
     # An own profile, so that the browser stays a program of its own that ends with the window
     profile = os.path.join(os.path.dirname(ts.settings_file()), "window")
     os.makedirs(profile, exist_ok=True)
-    subprocess.run([found, f"--app={address}", f"--user-data-dir={profile}", "--window-size=960,1000",
-                    "--no-first-run", "--no-default-browser-check"],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    command = [found, f"--app={address}", f"--user-data-dir={profile}", "--window-size=960,1000",
+               "--no-first-run", "--no-default-browser-check"]
+    # On Wayland the taskbar would show the icon of the browser. Through X11 the window takes the one of the page
+    x11 = sys.platform.startswith("linux") and os.environ.get("DISPLAY")
+    if x11:
+        if os.environ.get("WAYLAND_DISPLAY"):
+            command.append("--ozone-platform=x11")
+        command.append("--class=Tubesmith")
+    browser = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if x11:
+        x11icon.keep(lambda: browser.poll() is None)
+    browser.wait()
     return True
 
 
