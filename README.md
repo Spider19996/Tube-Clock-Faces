@@ -16,8 +16,8 @@
 <td align="center" width="50%">
 <br>
 <a href="TUBESMITH.md"><img src="docs/tubesmith.png" alt="The Tubesmith logo: three tubes with the digits 1, 2 and 3" height="150"></a>
-<h2>🛠️ I want to make my own</h2>
-<p>Turn your images or a font into a face<br>with Tubesmith, for Windows and Linux.</p>
+<h2>🛠️ I want my own</h2>
+<p>Make one from your images<br>or a font with Tubesmith.</p>
 <h3><a href="TUBESMITH.md">Tubesmith&nbsp;→</a></h3>
 </td>
 </tr>
