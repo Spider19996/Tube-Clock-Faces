@@ -7,7 +7,7 @@
 <td align="center" width="50%">
 <br>
 <a href="FACES.md">
-<img src="docs/faces.gif" alt="Digits from all ready-made faces" height="150">
+<img src="docs/faces.gif" alt="Digits from several ready-made faces" height="150">
 </a>
 <h2>🕒 I want a face</h2>
 <p>Pick a finished face, download it<br>and upload it to your clock.</p>
