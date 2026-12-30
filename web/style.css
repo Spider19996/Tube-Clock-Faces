@@ -22,7 +22,7 @@ body.busy { cursor: progress; }
 button, input, select { font: inherit; color: inherit; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px;
   min-width: 34px; padding: 3px 10px; border: 2px solid transparent; border-radius: 10px; background: var(--field);
-  cursor: pointer; white-space: nowrap; }
+  cursor: pointer; text-align: center; line-height: 1.15; }
 .button:hover { background: var(--line); }
 .button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 .button.marked { border-color: var(--accent); }
@@ -73,6 +73,9 @@ button, input, select { font: inherit; color: inherit; }
   box-shadow: 0 12px 48px rgba(0, 0, 0, .5); max-width: 100%; }
 .dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 20px 0; }
 .dialog > header h2 { font-size: 18px; margin: 0; flex: 1; }
+.dialog-close { width: 32px; height: 32px; margin-right: -8px; border: 0; border-radius: 8px; background: none;
+  color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.dialog-close:hover { background: var(--field); color: inherit; }
 .dialog > .body { padding: 14px 20px; }
 .dialog > footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 20px 16px; }
 .dialog > footer:empty { display: none; }
@@ -83,6 +86,13 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 13px; }
 .menu button:hover, .menu button:focus-visible { background: var(--accent); color: var(--dark); outline: none; }
 .menu hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
+
+/* Rows of buttons stay one row: the text of a button breaks between words and the button grows taller */
+.overview-head, .dialog > footer, .tools, .bottom, .settings .row, .dialog .row { flex-wrap: nowrap; }
+.overview-head .button, .dialog > footer .button, .tools .button, .bottom .button, .settings .row .button,
+.dialog .row .button, .kinds .button { min-width: min-content; }
+/* Lists to choose from are no rows of actions, they fill as many lines as they need */
+.effects .group .row { flex-wrap: wrap; }
 
 /* ---- Main window ---- */
 #app { width: 908px; margin: 0 auto; padding: 16px 24px; }
@@ -149,13 +159,14 @@ body.dropping #app { outline: 3px dashed var(--accent); outline-offset: -8px; bo
   #app { width: auto; padding: 10px; }
   .header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .header .kinds { order: 2; width: 100%; justify-content: center; }
-  .header .kinds .button { flex: 1; min-width: 0; padding-left: 4px; padding-right: 4px; }
-  .header .tools { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  .header .kinds .button { flex: 1; padding-left: 4px; padding-right: 4px; }
+  .header .tools { justify-content: flex-end; margin-left: auto; }
   .stage canvas { width: 100%; height: auto; border-radius: 10px; }
   .stage .button { position: static; display: block; margin: 8px 0 0 auto; }
   .overview { min-height: 0; padding: 10px; }
-  .overview-head { flex-wrap: wrap; }
-  .overview-head h2 { flex-basis: 100%; }
+  /* Five buttons do not fit side by side: columns of the same width */
+  .overview-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .overview-head h2 { grid-column: 1 / -1; }
   .slots { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
   .slots > :empty { display: none; }
   .tile { width: 60px; height: 60px; }
@@ -164,7 +175,22 @@ body.dropping #app { outline: 3px dashed var(--accent); outline-offset: -8px; bo
   .settings > span:empty { display: none; }
   .settings .wide { grid-column: auto; }
   .settings .name { width: 100%; }
-  .settings .row { flex-wrap: wrap; }
+  .settings .row { gap: 4px; }
+  .settings .row .button { padding-left: 6px; padding-right: 6px; }
+  .swatch { flex: 1 1 0; width: auto; min-width: 20px; max-width: 38px; padding: 2px; }
+  .layer { padding: 6px; }
+  .dialog > footer { flex-wrap: wrap; gap: 4px; padding: 0 8px 12px; }
+  .dialog > footer .button { font-size: 12px; padding-left: 4px; padding-right: 4px; }
+  .dialog > footer > :not(.spacer):not(button) { order: -1; flex-basis: 100%; }
+  /* Share the width, a row only breaks if not even the longest words fit side by side */
+  .dialog > footer > button.button { flex: 1 1 min-content; }
+  .dialog > footer > .spacer { display: none; }
+  .dialog .split-row { flex-wrap: wrap; }
+  /* The five buttons of the editor: three above two */
+  .dialog > footer:has(.editor-hint) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dialog > footer:has(.editor-hint) > button.button { grid-column: span 2; }
+  .dialog > footer:has(.editor-hint) > button.button:nth-last-child(-n + 2) { grid-column: span 3; }
+  .dialog > footer:has(.editor-hint) > .editor-hint { grid-column: 1 / -1; }
   .settings .right { justify-self: stretch; flex-wrap: wrap; }
   .bottom { flex-wrap: wrap; }
   .status { flex-basis: 100%; }

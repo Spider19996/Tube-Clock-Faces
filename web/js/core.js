@@ -200,8 +200,11 @@ const app = (() => {
     const heading = app.el("h2", {}, title || "");
     const body = app.el("div", { class: "body" });
     const foot = app.el("footer");
+    // Every dialog can be left with this, even without a keyboard or if its own buttons are missing
+    const cross = app.el("button", { type: "button", class: "dialog-close", title: app.say("Close"),
+      "aria-label": app.say("Close"), onclick: () => (dialog.onCancel || dialog.close)() }, "\u00d7");
     const box = app.el("div", { class: "dialog", role: "dialog", tabindex: "-1", style: width ? `width:${width}px` : "" },
-      app.el("header", {}, heading), body, foot);
+      app.el("header", {}, heading, cross), body, foot);
     const element = app.el("div", { class: "layer" }, box);
     const before = document.activeElement;
     const dialog = {

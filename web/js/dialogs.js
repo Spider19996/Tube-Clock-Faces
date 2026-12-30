@@ -291,7 +291,7 @@
       desktop && el("div", { class: "font-names" },
         el("label", { class: "text-field font-search" }, el("span", { class: "muted" }, say("Search")), search), names),
       el("div", { class: "font-sample" }, sample, problem)));
-    dialog.foot.append(spacer(), file, accept);
+    dialog.foot.append(spacer(), button(say("Cancel"), dialog.close, { large: true }), file, accept);
     if (!desktop) {
       dialog.body.prepend(el("p", { class: "muted font-help" },
         say("Choose a font file (ttf or otf) to see its digits. The program for your computer also lists all installed fonts.")));
