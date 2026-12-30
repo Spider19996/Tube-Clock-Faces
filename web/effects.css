@@ -1,0 +1,63 @@
+/* The dialog for the effects */
+.effects > .body { display: flex; align-items: flex-start; gap: 20px; }
+.effects .choice { width: 612px; min-width: 0; }
+.effects .scope { min-height: 34px; }
+.effects .with-all { margin-left: auto; font-size: 12px; }
+.effects .heading { margin: 10px 0 4px; }
+.effects .looks { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px 0; align-items: center;
+  justify-items: center; margin-bottom: 16px; }
+.effects .look { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; padding: 0;
+  border: 0; background: none; cursor: pointer; font-size: 11px; line-height: 1.2; color: var(--muted); }
+.effects .look img { width: 49px; height: 84px; padding: 2px; object-fit: contain; background: #000;
+  border: 2px solid transparent; background-clip: content-box; }
+.effects .square .look img { width: 62px; height: 62px; }
+.effects .look:hover img { border-color: var(--line); }
+.effects .look.chosen img { border-color: var(--accent); }
+.effects .look:focus-visible { outline: 2px solid var(--text); border-radius: 4px; }
+.effects .looks .button { font-size: 12px; padding: 3px 6px; }
+.effects .group { display: flex; align-items: baseline; gap: 6px; margin: 6px 0; }
+.effects .group > .muted { flex: 0 0 58px; }
+.effects .group .button { min-height: 30px; font-size: 12px; }
+
+.effects .panel { width: 336px; flex: none; }
+.effects .image-title { font-size: 15px; font-weight: bold; }
+.effects .head { min-height: 30px; }
+.effects .head > .muted { font-size: 11px; }
+.effects .head .button { min-height: 29px; font-size: 12px; }
+.effects .sample { height: 260px; margin: 8px 0 12px; background: #000; }
+.effects .sample img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.effects .values { min-height: 240px; }
+.effects .values .head { margin-bottom: 6px; }
+.effects .values .slider { margin: 4px 0; }
+.effects .values .empty { margin: 8px 0; white-space: pre-line; }
+.effects .color { display: flex; align-items: center; gap: 8px; min-height: 31px; margin: 6px 0; font-size: 12px; }
+.effects .color > .muted { min-width: 78px; }
+.effects .color .swatch { width: 52px; height: 30px; flex: none; }
+.effects .color .button { min-height: 29px; font-size: 12px; }
+.effects .note { flex: 1; padding: 0 4px; white-space: pre-line; }
+
+/* A narrower window, like the one of the program: the looks give way, the preview stays at their side */
+@media (max-width: 1060px) {
+  .effects { width: 100%; }
+  .effects .choice { width: auto; flex: 1; }
+  .effects .panel { width: 290px; }
+  .effects .looks { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+  .effects .values .slider { width: 100%; }
+}
+/* Small screens: the preview first, so that it is visible while choosing */
+@media (max-width: 780px) {
+  .effects > .body { flex-direction: column; align-items: stretch; }
+  .effects .panel { order: -1; width: auto; }
+  .effects .values { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .effects > .body { padding: 10px 12px; gap: 10px; }
+  .effects .panel { padding: 10px 12px; }
+  .effects .sample { height: 200px; }
+  .effects .looks { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .effects .with-all { margin-left: 0; }
+  .effects .group { flex-direction: column; gap: 2px; }
+  .effects .group > .muted { flex: none; }
+  .effects .color { flex-wrap: wrap; }
+  .effects .note { flex-basis: 100%; order: -1; }
+}

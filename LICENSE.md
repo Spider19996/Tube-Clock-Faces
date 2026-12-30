@@ -8,7 +8,7 @@ This repository has no single license, because not everything in it was made by 
 | [Selfmade_Faces](Selfmade_Faces/LICENSE.md) | MIT |
 | [Simple_Font_Faces](Simple_Font_Faces/LICENSE.md) | MIT |
 | [Weather_Faces/Pixel_Weather](Weather_Faces/Pixel_Weather/LICENSE.md) | CC0 |
-| Tubesmith (`tubesmith.py`, `docs`, `.github`) | [GPL-3.0](LICENSES/GPL-3.0.txt) |
+| Tubesmith (`tubesmith.py`, `studio`, `web`, `languages`, `docs`, `.github`, `index.html`) | [GPL-3.0](LICENSES/GPL-3.0.txt) |
 
 The GPL covers the program only, not the faces and icons you make with it. The other files directly in the main folder are under the MIT license below.
 

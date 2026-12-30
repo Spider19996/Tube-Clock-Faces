@@ -15,8 +15,9 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.dont_write_bytecode = True
 import tubesmith  # noqa: E402
 
-# The functions that translate a text, and the position of the text
-FUNCTIONS = {"say": 0, "explain": 1, "Button": 1, "Slider": 1, "fixed_label": 1, "write": 0}
+PROGRAM = os.path.dirname(HERE)
+# A text in the scripts of the page: say("..."), always written out at the place where it is used
+IN_PAGE = re.compile(r"""\bsay\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')""")
 
 
 def strings(node):
@@ -34,13 +35,16 @@ def strings(node):
 
 def all_texts():
     """The texts in the order of the program."""
-    with open(tubesmith.__file__, encoding="utf-8") as file:
-        calls = [node for node in ast.walk(ast.parse(file.read())) if isinstance(node, ast.Call)]
     found = []
-    for call in sorted(calls, key=lambda node: (node.lineno, node.col_offset)):
-        place = FUNCTIONS.get(getattr(call.func, "id", getattr(call.func, "attr", "")))
-        if place is not None and len(call.args) > place:
-            found += strings(call.args[place])
+    for path in [tubesmith.__file__, *sorted(glob.glob(os.path.join(PROGRAM, "studio", "*.py")))]:
+        with open(path, encoding="utf-8") as file:
+            calls = [node for node in ast.walk(ast.parse(file.read())) if isinstance(node, ast.Call)]
+        for call in sorted(calls, key=lambda node: (node.lineno, node.col_offset)):
+            if getattr(call.func, "id", getattr(call.func, "attr", "")) == "say" and call.args:
+                found += strings(call.args[0])
+    for path in sorted(glob.glob(os.path.join(PROGRAM, "web", "js", "*.js"))):
+        with open(path, encoding="utf-8") as file:
+            found += [ast.literal_eval(text) for text in IN_PAGE.findall(file.read())]
     found += [title for _, title in tubesmith.WEATHER] + ["unknown weather", "unknown", "night", "background"]
     found += ["colon", "space", "Problem", "Warning", "Tip", "Weather icons", "Slide show", "Clock face"]
     found += ["Columns", "Rows", "Name", "Color", "Effects", "Quality"]

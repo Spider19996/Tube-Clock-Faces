@@ -31,8 +31,14 @@ jobs:
           python-version: "3.13"
       - name: Install the tools
         run: |
-          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update && sudo apt-get install -y tk xvfb xdotool; fi
-          python -m pip install "pyinstaller==6.*" pillow tkinterdnd2
+          if [ "$RUNNER_OS" = Linux ]; then
+            # The libraries Qt needs for the window, and a screen to test it on
+            sudo apt-get update && sudo apt-get install -y xvfb xdotool libnss3 libegl1 libasound2 libxkbfile1 \
+              libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxkbcommon-x11-0
+            python -m pip install "pyinstaller==6.*" pillow "pywebview[qt]"
+          else
+            python -m pip install "pyinstaller==6.*" pillow pywebview
+          fi
       - name: Check that the tag fits the version in tubesmith.py
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -42,13 +48,15 @@ jobs:
         run: python languages/check.py
       - name: Build
         run: |
+          python .github/third_party_licenses.py THIRD-PARTY-LICENSES.txt
           pyinstaller --onefile --windowed --name "${FILE%.exe}" --icon docs/tubesmith.ico \
-            --hidden-import tkinter.filedialog --hidden-import tkinter.colorchooser \
-            --add-data "languages/*.json:languages" --add-data "docs/tubesmith.png:docs" tubesmith.py
-      - name: Check that drag and drop, the languages and the logo are included
+            --add-data "languages/*.json:languages" --add-data "docs/tubesmith.png:docs" --add-data "web:web" \
+            --add-data "THIRD-PARTY-LICENSES.txt:." tubesmith.py
+      - name: Check that the window, the page, the languages and the logo are included
         run: |
           pyi-archive_viewer -l "dist/$FILE" > content.txt
-          grep -i "tkdnd.*tcl" content.txt
+          grep -q "web.*index.html" content.txt
+          if [ "$RUNNER_OS" = Linux ]; then grep -q "QtWebEngineProcess" content.txt; else grep -qi "webview" content.txt; fi
           test "$(grep -c "languages.*json" content.txt)" = "$(ls languages/*.json | wc -l)"
           grep "docs.*tubesmith.png" content.txt
       - name: Test without a window
@@ -74,13 +82,19 @@ jobs:
       - name: Test the window on Linux
         if: runner.os == 'Linux'
         run: |
-          xvfb-run -a bash -c '"dist/$FILE" --gui test/Sports_white.tar.gz & sleep 10
-            xdotool search --name "^Tubesmith$"; found=$?; kill %1; exit $found'
+          QTWEBENGINE_CHROMIUM_FLAGS=--no-sandbox xvfb-run -a bash -c '"dist/$FILE" --gui test/Sports_white.tar.gz \
+            > window.txt 2>&1 & sleep 20
+            xdotool search --name "^Tubesmith$"; found=$?; kill %1; cat window.txt
+            if grep -q "using a browser" window.txt; then exit 1; fi; exit $found'
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.file }}
           path: dist/${{ matrix.file }}
           if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: third-party-${{ runner.os }}
+          path: THIRD-PARTY-LICENSES.txt
 
   release:
     if: startsWith(github.ref, 'refs/tags/')
@@ -93,13 +107,18 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: files
+          pattern: Tubesmith-*
           merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          path: licenses
+          pattern: third-party-*
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           { cat <<'END'
-          Tubesmith turns your images, or just a font, into clock faces and weather icons for IPS tube clocks. Drag your images into the window, cut them out, place them and add effects, done. No installation needed.
+          Tubesmith turns your images, or just a font, into clock faces and weather icons for IPS tube clocks. Drag your images into the window, cut them out, place them and add effects, done. No installation needed, or [use it right in your browser](https://spider19996.github.io/Tubesmith-Clock-Faces/web/).
 
           ## What's new
 
@@ -118,5 +137,8 @@ jobs:
           The clock faces themselves are on the [faces page](https://github.com/Spider19996/Tubesmith-Clock-Faces/blob/main/FACES.md).
           END
           } > notes.md
+          for system in Linux Windows; do
+            cp "licenses/third-party-$system/THIRD-PARTY-LICENSES.txt" "files/THIRD-PARTY-LICENSES-$system.txt"
+          done
           gh release create "$GITHUB_REF_NAME" files/* LICENSES/GPL-3.0.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Tubesmith ${GITHUB_REF_NAME#v}" --notes-file notes.md

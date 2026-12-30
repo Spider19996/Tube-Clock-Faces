@@ -17,8 +17,9 @@
 <br>
 <a href="TUBESMITH.md"><img src="docs/tubesmith.png" alt="The Tubesmith logo: three tubes with the digits 1, 2 and 3" height="150"></a>
 <h2>🛠️ I want my own</h2>
-<p>Make one from your images<br>or a font with Tubesmith.</p>
-<h3><a href="TUBESMITH.md">Tubesmith&nbsp;→</a></h3>
+<p>Make one from your images or a font,<br>in your browser or with the program.</p>
+<h3><a href="https://spider19996.github.io/Tubesmith-Clock-Faces/web/">🌐 Open the web app&nbsp;→</a></h3>
+<p><a href="TUBESMITH.md">Guide and download</a></p>
 </td>
 </tr>
 </table>

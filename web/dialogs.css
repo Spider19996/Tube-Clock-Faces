@@ -1,0 +1,70 @@
+/* ---- Save a preview ---- */
+.preview { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.preview-sample { width: 400px; max-width: 100%; min-height: 200px; display: flex; align-items: center;
+  justify-content: center; }
+.preview-sample img { max-width: 100%; height: auto; }
+.preview-panel { width: 440px; max-width: 100%; }
+.preview-panel h3 { font-size: 13px; margin: 10px 0 4px; }
+.preview-panel .button { min-height: 30px; font-size: 12px; }
+.preview-panel .slider { width: 330px; margin-top: 12px; }
+.preview-keys { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; max-width: 366px; }
+.preview-keys .button { width: 48px; padding: 3px; }
+.preview-about { margin: 0; min-height: 2.7em; white-space: pre-line; }
+
+/* ---- Split an image ---- */
+.split-sheet { position: relative; max-width: 100%; margin: 0 auto; background: #000; }
+.split-sheet img { display: block; width: 100%; height: auto; }
+.split-marks { position: absolute; inset: 0; }
+.split-marks div { position: absolute; border: 2px solid var(--muted); overflow: hidden; }
+.split-marks .named { border-color: var(--accent); }
+.split-marks.free { cursor: crosshair; touch-action: none; }
+.split-marks button { position: absolute; right: 0; top: 0; width: 20px; height: 20px; padding: 0; border: 0;
+  background: var(--accent); color: var(--dark); cursor: pointer; line-height: 1; }
+.split-draw { margin: 8px 0 0; text-align: center; }
+.split-marks b { position: absolute; left: 0; top: 0; padding: 0 3px; background: var(--accent); color: var(--dark); }
+.split-row { margin-top: 16px; }
+.split-order { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.split-order input { flex: 1; min-width: 0; }
+.split-help { flex: 0 1 auto; }
+
+/* ---- Choose a font ---- */
+.fonts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.font-names { flex: 1 1 280px; width: 300px; max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.font-search { display: flex; align-items: center; gap: 10px; }
+.font-search:focus-within { border-color: var(--accent); }
+.font-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; }
+.dialog .font-list { height: 256px; overflow: auto; padding: 6px 8px; }
+.font-list div { padding: 1px 6px; border-radius: 4px; cursor: default; user-select: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.font-list [aria-selected] { background: var(--accent); color: var(--dark); }
+.font-sample { position: relative; width: 400px; max-width: 100%; aspect-ratio: 4 / 3; background: #000; }
+.font-sample img { display: block; width: 100%; }
+.font-sample p { position: absolute; inset: 0; margin: 0; padding: 20px; display: flex; align-items: center;
+  justify-content: center; text-align: center; }
+.font-help { margin: 0 auto 12px; max-width: 400px; }
+
+/* ---- Check a file ---- */
+.check-line { margin: 0 0 4px; overflow-wrap: anywhere; }
+.check-note { display: flex; gap: 8px; margin-top: 10px; }
+.check-note b { flex: 0 0 76px; line-height: 1.5; }
+.check-note span { min-width: 0; overflow-wrap: anywhere; }
+.check-better { margin: 14px 0 0; overflow-wrap: anywhere; }
+
+/* ---- Settings ---- */
+.setting-pages { display: grid; margin-top: 10px; }
+.setting-pages > div { grid-area: 1 / 1; min-width: 0; }
+.setting-pages .away { visibility: hidden; }
+.setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
+  padding: 7px 0; }
+.setting > div > span { display: block; font-size: 11px; }
+.setting .button { min-height: 30px; min-width: 48px; font-size: 12px; }
+.setting-folder { margin: 0; font-size: 11px; text-align: right; overflow-wrap: anywhere; }
+
+/* ---- About and credits ---- */
+.about p { margin: 6px 0; }
+.about-head { display: flex; align-items: center; gap: 16px; }
+.about-head img { width: 64px; height: 64px; }
+.about ul { list-style: none; margin: 0; padding: 0; }
+.about li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+.about li > span > span { display: block; }
+@media (max-width: 520px) { .about li { grid-template-columns: 1fr; gap: 0; } }

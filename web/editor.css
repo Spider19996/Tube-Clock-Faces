@@ -1,0 +1,25 @@
+/* The editor for a single image */
+.editor > .body { display: flex; justify-content: center; gap: 16px; padding-bottom: 12px; }
+/* 520 x 640, or smaller so that the buttons below stay visible */
+.editor { --board: min(520px, max(300px, (100vh - 170px) * .8125)); width: calc(var(--board) + 398px); }
+.editor-board { display: block; flex: none; aspect-ratio: 520 / 640; align-self: flex-start; border-radius: 12px;
+  width: min(var(--board), 100% - 356px); outline: none; touch-action: none; user-select: none;
+  -webkit-user-select: none; cursor: move; background: var(--back); }
+.editor-board[data-tool="crop"], .editor-board[data-tool="background"] { cursor: crosshair; }
+.editor-board[data-tool="erase"], .editor-board[data-tool="restore"] { cursor: none; }
+.editor-panel { width: 340px; max-width: 100%; }
+.editor-head { display: flex; align-items: center; gap: 6px; }
+.editor-head .title { flex: 1; overflow-wrap: anywhere; }
+.editor-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.editor-tools .button { padding: 3px 4px; white-space: normal; line-height: 1.15; }
+.editor-panel .button { font-size: 12px; min-height: 30px; }
+.editor-panel hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; }
+.editor-panel .heading { font-size: 13px; }
+.editor-hint { flex: 1 1 240px; margin: 0 8px; }
+
+@media (max-width: 760px) {
+  .editor { width: 100%; }
+  .editor > .body { flex-direction: column; align-items: center; padding: 10px; }
+  .editor-board { align-self: center; width: min(100%, max(240px, 55vh * .8125)); }
+  .editor-panel { width: 100%; }
+}

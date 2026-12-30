@@ -2,6 +2,15 @@
 
 What is new in each version of Tubesmith. The text of a release is taken from here.
 
+## 2.0.0
+
+- Tubesmith now also runs in the browser, with nothing to download
+- The window of the program is new and looks the same on Windows, Linux and in the browser
+- The editor also zooms with two fingers on touch screens
+- Splitting an image: you can also mark each part yourself
+- A background for all images is now chosen in the effects
+- New: a link to the clock firmware of judge2005 and a page with credits and licenses
+
 ## 1.1.0
 
 - Image editor: move, zoom, rotate, crop, erase and remove backgrounds

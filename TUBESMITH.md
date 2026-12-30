@@ -11,10 +11,12 @@
 <p align="center">
 <b>Make your own faces for IPS tube clocks.</b><br>
 Turn your images, or just a font, into a finished <code>*.tar.gz</code> for your clock.<br>
-Free for Windows and Linux, nothing to install.
+Free for Windows, Linux and the browser, nothing to install.
 </p>
 
 <p align="center">
+<a href="https://spider19996.github.io/Tubesmith-Clock-Faces/web/"><b>▶ Use in the browser</b></a>
+&nbsp;&nbsp;•&nbsp;&nbsp;
 <a href="https://github.com/Spider19996/Tubesmith-Clock-Faces/releases/latest/download/Tubesmith-Windows.exe"><b>⬇ Download for Windows</b></a>
 &nbsp;&nbsp;•&nbsp;&nbsp;
 <a href="https://github.com/Spider19996/Tubesmith-Clock-Faces/releases/latest/download/Tubesmith-Linux"><b>⬇ Download for Linux</b></a>
@@ -39,7 +41,7 @@ The clock needs the [firmware of judge2005](https://github.com/judge2005/EleksTu
 | ✂️ **Image editor** | Move, zoom, rotate, mirror and crop, erase parts and correct brightness, contrast and saturation. Every step can be undone. |
 | 🪄 **Remove backgrounds** | For all images with one click, fine-tune with tolerance and eraser, or click a color to remove it. Works best with plain backgrounds. |
 | 🌄 **Backgrounds** | Put a picture or a color behind all images, or another one behind a single image. Tubesmith cuts out the digits and combines them with it. |
-| 🔢 **Split an image** | One large image with all digits is cut into single ones automatically. |
+| 🔢 **Split an image** | One large image with all digits is cut into single ones automatically, or mark each part yourself. |
 | 📂 **Open and continue** | Open a finished `*.tar.gz` to change it, or save your work as a project and continue later. |
 | 🕒 **Live preview** | See your face on six tubes with the current time, exactly as the clock will show it. |
 | 🔤 **Any font** | Pick a font of your computer and get a complete face with AM, PM and colon. |
@@ -55,10 +57,11 @@ The clock needs the [firmware of judge2005](https://github.com/judge2005/EleksTu
 
 ## Getting started
 ### Start
-Nothing to install, just download and start it.
+Nothing to install. [Use it in your browser](https://spider19996.github.io/Tubesmith-Clock-Faces/web/), your images stay on your computer, or download it and start it.
 
 - **Windows:** double-click `Tubesmith-Windows.exe`, or drag your images or a folder onto it. Windows may warn about an unknown publisher, because the program is not signed. Choose *More info* and *Run anyway* to start it.
 - **Linux:** make the file executable (`chmod +x Tubesmith-Linux`) and start it.
+- **Browser:** the first start takes a moment to load. Fonts have to be chosen as a file there, finished files are downloaded, and it does not use 7-Zip.
 
 If you put the program into the folder with your images, it opens them right away.
 
@@ -66,8 +69,8 @@ If you put the program into the folder with your images, it opens them right awa
 1. Drag your images into the window. The names do not matter, but good names save you the sorting.
 2. Click *Remove backgrounds* if they have one.
 3. Click an image to edit it. The bright area is what the tube shows: drag to move, turn the mouse wheel to zoom. Each tool shows its own settings.
-4. If you like, click the *background* field and choose a picture or a color for all images. Click it again to move or zoom the picture. *Size of all* leaves more room around the digits.
-5. *Choose effects* gives your images a new look. Click a ready-made one or combine single effects, each has its own settings. *Only this image* changes just the image you see, together with the effects of all images or without them. One of the effects is a *Background* with a color or a picture, it goes before the one in the *background* field.
+4. *Size of all* leaves more room around the digits.
+5. *Choose effects* gives your images a new look. Click a ready-made one or combine single effects, each has its own settings. *Only this image* changes just the image you see, together with the effects of all images or without them. One of the effects is a *Background* with a color or a picture for all images.
 6. Click *Create clock face* and upload the `*.tar.gz` in the web interface of the clock.
 
 To change a finished face, open its `*.tar.gz` with *Open .tar.gz* or drop it into the window. The result is saved with a new name, so the old file stays. *Save project* keeps the images in full quality and every change in one `*.tubesmith` file, only the finished `*.tar.gz` is made as small as possible. A project is a normal ZIP archive.
@@ -89,7 +92,7 @@ Every `*.tar.gz` you open is checked right away. The page with the check mark at
 | | |
 | --- | --- |
 | Drag an image to another field | Swap the two images |
-| Drop a picture on the *background* field | Use it behind all images, a file named `background` goes there by itself |
+| A file named `background` among your images | It goes behind all images and gets its own field |
 | Right-click an image | Replace or remove it, give it own effects, undo its changes |
 | `Ctrl` + `V` | Paste an image from the clipboard |
 | `Ctrl` + `Z` | Undo |
@@ -113,7 +116,7 @@ The names of the weather icons are the [icon names of OpenWeatherMap](https://op
 <details>
 <summary><b>Terminal and Python</b></summary>
 
-[tubesmith.py](tubesmith.py) is the whole program. The files in [languages](languages) and the logo in `docs` belong to it, without them it works in English. It needs [Python](https://www.python.org/) 3.8 or newer with [Pillow](https://pypi.org/project/pillow/): `python3 -m pip install pillow tkinterdnd2`, on Windows `py -m pip install pillow tkinterdnd2`. The second one is only for drag and drop into the window. The options also work with the downloaded program, on Windows only together with `--yes`.
+[tubesmith.py](tubesmith.py) does the work and runs in the terminal on its own. The window is the page in [web](web), with its actions in [studio](studio). The files in [languages](languages) and the logo in `docs` belong to it, without them it works in English. It needs [Python](https://www.python.org/) 3.8 or newer with [Pillow](https://pypi.org/project/pillow/): `python3 -m pip install pillow pywebview`, on Windows `py -m pip install pillow pywebview`. The second one makes the window, on Linux use `"pywebview[qt]"`. Without it a Chromium browser shows the window, or else your default browser. The options also work with the downloaded program, on Windows only together with `--yes`.
 
 | Command | Result |
 | --- | --- |
@@ -137,5 +140,11 @@ The names of the weather icons are the [icon names of OpenWeatherMap](https://op
 Every language is one file in [languages](languages), with the English text on the left and the translation on the right. `python3 languages/check.py --template > languages/xx.json` starts a new one, `_language` is the name of the language in itself. It is then in the settings by itself. `python3 languages/check.py` tells what is missing in the files.
 
 </details>
+
+## Credits
+
+The clock needs the [EleksTubeIPS firmware of judge2005](https://github.com/judge2005/EleksTubeIPS) (MIT).
+
+Tubesmith is made with [Python](https://www.python.org/) (PSF-2.0) and [Pillow](https://python-pillow.org/) (MIT-CMU). The browser version runs on [Pyodide](https://pyodide.org/) (MPL-2.0). The downloads are built with [PyInstaller](https://pyinstaller.org/) (GPL-2.0 or later, with an exception for the programs it builds) and show their window with [pywebview](https://pywebview.flowrl.com/) (BSD-3-Clause), on Linux with [PyQt6](https://riverbankcomputing.com/software/pyqt/) (GPL-3.0) and [Qt](https://www.qt.io/) (LGPL-3.0). The full list is under *About and credits* in Tubesmith, the license texts of everything in a download are attached to its release.
 
 Your images are not changed. Changing the color works best with plain digits. If [7-Zip](https://www.7-zip.org/) is installed, the files get a little smaller. Please check the license of a font before you share a face made with it.
